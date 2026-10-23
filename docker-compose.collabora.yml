@@ -2,11 +2,13 @@ name: collabora-stack
 
 services:
   collabora:
+    # Legacy fallback; Nextcloud normally uses the AIO-managed Collabora service.
+    profiles: [legacy-collabora]
     image: collabora/code:25.04.9.3.1
     container_name: collabora
     entrypoint:
       - /custom-start-collabora-online.sh
-    restart: unless-stopped
+    restart: "no"
     cap_add:
       - MKNOD
       - SYS_ADMIN
@@ -36,7 +38,6 @@ services:
       nextcloud-aio:
         aliases:
           - collabora
-          - nextcloud-aio-collabora
     volumes:
       - ./collabora/start-collabora-online.sh:/custom-start-collabora-online.sh:ro
 

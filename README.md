@@ -81,9 +81,15 @@ Run commands from `/opt/homeserver`:
 docker compose -f docker-compose.proxy.yml --env-file .env up -d
 docker compose -f docker-compose.nextcloud.yml --env-file .env up -d
 docker compose -f docker-compose.ftp.yml --env-file .env up -d
-docker compose -f docker-compose.collabora.yml --env-file .env up -d
 docker compose -f docker-compose.stimmapp-dev-postgres.yml up -d
 ```
+
+Nextcloud Office uses AIO's integrated `nextcloud-aio-collabora` container.
+The standalone Collabora compose file is retained under the `legacy-collabora`
+profile for manual fallback only. It must not share the AIO container's hostname;
+using that alias for both servers sends Office requests to different versions.
+Update the integrated Office server through the AIO interface with the other
+AIO containers.
 
 Before the first FTPS start, create its certificate if one has not already been
 exported from Traefik:
