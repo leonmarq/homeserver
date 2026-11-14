@@ -1,0 +1,44 @@
+query project_decisions($project: String) {
+  match {
+    $p: Project { slug: $project }
+    $d: Decision
+    $d decisionFor $p
+  }
+  return { $d.slug, $d.title, $d.rationale, $d.status }
+  order { $d.slug asc }
+}
+
+query decision_sources($decision: String) {
+  match {
+    $d: Decision { slug: $decision }
+    $s: Source
+    $d documentedIn $s
+  }
+  return { $s.title, $s.uri }
+  order { $s.uri asc }
+}
+
+query open_tasks($project: String) {
+  match {
+    $p: Project { slug: $project }
+    $t: Task
+    $t taskFor $p
+    $t.status != "done" and $t.status != "cancelled"
+  }
+  return { $t.slug, $t.title, $t.status }
+  order { $t.slug asc }
+}
+
+query task_blockers($project: String) {
+  match {
+    $p: Project { slug: $project }
+    $t: Task
+    $b: Task
+    $t taskFor $p
+    $t dependsOn $b
+    $t.status != "done" and $t.status != "cancelled"
+    $b.status != "done" and $b.status != "cancelled"
+  }
+  return { $t.title as task, $b.title as blocker }
+  order { task asc }
+}

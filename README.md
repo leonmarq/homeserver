@@ -289,3 +289,10 @@ References:
 - [Nextcloud All-in-One](https://github.com/nextcloud/all-in-one)
 - [Strato DynDNS](https://www.strato.de/faq/hosting/so-einfach-richten-sie-dyndns-fuer-ihre-domains-ein/)
 - [Raspberry Pi overlays](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)
+
+## Agile Company Knowledge
+
+Omnigraph runs in a separate Compose project behind Traefik. Configuration is in
+`omnigraph/`; all database files, backups, and credentials live outside this
+repository under `/home/leon/.local/share/agile-company-knowledge/`. See
+[operation and recovery instructions](docs/dev/omnigraph.md).

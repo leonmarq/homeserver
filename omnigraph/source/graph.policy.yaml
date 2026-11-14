@@ -1,0 +1,54 @@
+version: 1
+protected_branches: [main]
+groups:
+  administrators: [act-leon]
+  agents: [act-agent]
+  readers: [act-reader]
+rules:
+  - id: authenticated-reads
+    allow:
+      actors: { group: administrators }
+      actions: [read, export]
+      branch_scope: any
+  - id: administrator-writes
+    allow:
+      actors: { group: administrators }
+      actions: [change]
+      branch_scope: any
+  - id: administrator-controls
+    allow:
+      actors: { group: administrators }
+      actions: [branch_create, branch_delete, branch_merge, schema_apply, commit_publish, commit_drop]
+      target_branch_scope: any
+  - id: administrator-queries
+    allow:
+      actors: { group: administrators }
+      actions: [invoke_query]
+  - id: agent-reads
+    allow:
+      actors: { group: agents }
+      actions: [read, export]
+      branch_scope: any
+  - id: agent-queries
+    allow:
+      actors: { group: agents }
+      actions: [invoke_query]
+  - id: agent-review-writes
+    allow:
+      actors: { group: agents }
+      actions: [change]
+      branch_scope: unprotected
+  - id: agent-review-branches
+    allow:
+      actors: { group: agents }
+      actions: [branch_create, branch_delete]
+      target_branch_scope: unprotected
+  - id: reader-reads
+    allow:
+      actors: { group: readers }
+      actions: [read]
+      branch_scope: any
+  - id: reader-queries
+    allow:
+      actors: { group: readers }
+      actions: [invoke_query]

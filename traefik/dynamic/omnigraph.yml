@@ -1,0 +1,13 @@
+http:
+  routers:
+    agile-company-knowledge:
+      rule: Host(`dyn.aiomvp.com`)
+      entryPoints: [websecure]
+      tls:
+        certResolver: letsencrypt
+      service: agile-company-knowledge
+  services:
+    agile-company-knowledge:
+      loadBalancer:
+        servers:
+          - url: http://agile-company-knowledge:8080

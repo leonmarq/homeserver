@@ -1,0 +1,46 @@
+name: agile-company-knowledge
+services:
+  omnigraph:
+    image: agile-company-knowledge/omnigraph:0.15.0
+    build: .
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 45s
+    mem_limit: 4g
+    cpus: 2.0
+    environment:
+      OMNIGRAPH_SERVER_BEARER_TOKENS_FILE: /run/secrets/tokens.json
+      OMNIGRAPH_GLOBAL_INFLIGHT_MAX: "8"
+      OMNIGRAPH_GLOBAL_BYTES_MAX: "67108864"
+      OMNIGRAPH_PER_ACTOR_INFLIGHT_MAX: "4"
+      OMNIGRAPH_PER_ACTOR_BYTES_MAX: "67108864"
+      OMNIGRAPH_INGRESS_INFLIGHT_MAX: "8"
+      OMNIGRAPH_INGRESS_BYTES_MAX: "67108864"
+      OMNIGRAPH_READ_INGRESS_INFLIGHT_MAX: "8"
+      OMNIGRAPH_READ_INGRESS_BYTES_MAX: "16777216"
+    volumes:
+      - /home/leon/.local/share/agile-company-knowledge/cluster:/data
+      - /home/leon/.local/share/agile-company-knowledge/secrets/tokens.json:/run/secrets/tokens.json:ro
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=1777
+    networks:
+      proxy:
+        aliases: [agile-company-knowledge]
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:8080/readyz]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  proxy:
+    external: true
+    name: proxy

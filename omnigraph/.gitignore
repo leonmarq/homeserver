@@ -1,0 +1,6 @@
+data/
+backups/
+secrets/
+*.jsonl
+*.tar.gz
+*.partial

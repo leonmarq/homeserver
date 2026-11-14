@@ -1,0 +1,13 @@
+version: 1
+groups:
+  administrators: [act-leon]
+  clients: [act-leon, act-agent, act-reader]
+rules:
+  - id: administrator-deployments
+    allow:
+      actors: { group: administrators }
+      actions: [config_manage]
+  - id: graph-discovery
+    allow:
+      actors: { group: clients }
+      actions: [graph_list]

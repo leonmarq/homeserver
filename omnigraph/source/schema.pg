@@ -1,0 +1,38 @@
+node Project {
+  slug: String @key
+  name: String
+  repository: String?
+}
+
+node Decision
+  @instruction("A documented choice. Preserve the original rationale; create a new decision and link Supersedes when replacing it. Do not infer approval.")
+{
+  slug: String @key
+  title: String
+  rationale: String
+  status: enum(proposed, accepted, superseded, rejected)
+  decidedOn: Date?
+}
+
+node Task
+  @instruction("An explicit unit of work. Use project-qualified keys or an existing issue identifier. Determine blockers through DependsOn edges.")
+{
+  slug: String @key
+  title: String
+  status: enum(todo, in_progress, paused, done, cancelled)
+}
+
+node Source
+  @instruction("A reference to an existing document, issue, or conversation. Store a precise locator in uri; do not copy whole documents.")
+{
+  slug: String @key
+  title: String
+  uri: String
+}
+
+edge DecisionFor: Decision -> Project { @key(@src, @dst) }
+edge TaskFor: Task -> Project { @key(@src, @dst) }
+edge DocumentedIn: Decision -> Source { @key(@src, @dst) }
+edge RequestedIn: Task -> Source { @key(@src, @dst) }
+edge DependsOn: Task -> Task { @key(@src, @dst) }
+edge Supersedes: Decision -> Decision { @key(@src, @dst) }

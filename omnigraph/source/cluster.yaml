@@ -1,0 +1,13 @@
+version: 1
+state: { backend: cluster, lock: true }
+graphs:
+  knowledge:
+    schema: schema.pg
+    queries: queries.gq
+policies:
+  knowledge-access:
+    file: graph.policy.yaml
+    applies_to: [knowledge]
+  cluster-access:
+    file: cluster.policy.yaml
+    applies_to: [cluster]
