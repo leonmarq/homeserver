@@ -6,7 +6,7 @@ import tarfile
 import tempfile
 
 RUNTIME_ROOT = Path('/home/leon/.local/share/agile-company-knowledge')
-IMAGE = 'agile-company-knowledge/omnigraph:0.15.0'
+IMAGE = 'agile-company-knowledge/omnigraph:0.15.1-edge-b125d97'
 
 archive = max((RUNTIME_ROOT / 'backups').glob('cluster-*.tar.gz'), key=lambda p: p.stat().st_mtime_ns)
 with tempfile.TemporaryDirectory(prefix='restore-check-', dir=RUNTIME_ROOT) as directory:

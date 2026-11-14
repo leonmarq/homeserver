@@ -1,0 +1,14 @@
+http:
+  routers:
+    agile-company-knowledge-oauth:
+      rule: Host(`dyn.aiomvp.com`) && (PathPrefix(`/web/mcp`) || PathPrefix(`/.well-known/`) || Path(`/authorize`) || Path(`/token`) || Path(`/register`) || Path(`/auth/callback`) || Path(`/consent`))
+      priority: 100
+      entryPoints: [websecure]
+      tls:
+        certResolver: letsencrypt
+      service: agile-company-knowledge-oauth
+  services:
+    agile-company-knowledge-oauth:
+      loadBalancer:
+        servers:
+          - url: http://agile-company-knowledge-oauth:8080

@@ -1,0 +1,34 @@
+services:
+  oauth-gateway:
+    image: agile-company-knowledge/oauth-gateway:4.2.0
+    build: ./oauth-gateway
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1.0
+    volumes:
+      - /home/leon/.local/share/agile-company-knowledge/secrets/gateway.json:/run/secrets/gateway.json:ro
+      - /home/leon/.local/share/agile-company-knowledge/oauth-state:/state
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=1777
+    environment:
+      HOME: /tmp
+      FASTMCP_SHOW_SERVER_BANNER: "false"
+      DO_NOT_TRACK: "1"
+    networks:
+      proxy:
+        aliases: [agile-company-knowledge-oauth]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/.well-known/oauth-authorization-server', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

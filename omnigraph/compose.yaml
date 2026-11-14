@@ -1,7 +1,7 @@
 name: agile-company-knowledge
 services:
   omnigraph:
-    image: agile-company-knowledge/omnigraph:0.15.0
+    image: agile-company-knowledge/omnigraph:0.15.1-edge-b125d97
     build: .
     restart: unless-stopped
     user: "1000:1000"

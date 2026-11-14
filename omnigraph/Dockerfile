@@ -1,6 +1,6 @@
 FROM debian:trixie-slim
-ARG OMNIGRAPH_VERSION=v0.15.0
-ARG OMNIGRAPH_SHA256=d7312ce49abca47a6bb47956b6987d32f650fa91678be1abd10e02824937bb15
+ARG OMNIGRAPH_VERSION=edge-20261110-b125d97
+ARG OMNIGRAPH_SHA256=d5b3a50aaec2ea9784b7a75ebea8510d308a430710429f0d95cdd1e0fca94c3a
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl libgcc-s1 \
     && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL "https://github.com/ModernRelay/omnigraph/releases/download/${OMNIGRAPH_VERSION}/omnigraph-linux-x86_64.tar.gz" -o /tmp/omnigraph.tar.gz \
