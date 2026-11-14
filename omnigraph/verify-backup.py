@@ -18,6 +18,6 @@ with tempfile.TemporaryDirectory(prefix='restore-check-', dir=RUNTIME_ROOT) as d
         '--entrypoint', 'omnigraph', IMAGE,
         'export', '--target', 'file:///data', '--graph', 'knowledge',
     ], text=True, capture_output=True, check=True)
-    rows = sorted(json.dumps(json.loads(line), sort_keys=True, ensure_ascii=False) for line in exported.stdout.splitlines() if line.strip())
+    rows = sorted(json.dumps(json.loads(line), sort_keys=True, ensure_ascii=False) for line in exported.stdout.split('\n') if line.strip())
     digest = hashlib.sha256('\n'.join(rows).encode()).hexdigest()
     print(json.dumps({'archive': str(archive), 'restored_records': len(rows), 'canonical_sha256': digest}))

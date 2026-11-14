@@ -20,7 +20,7 @@ services:
       OMNIGRAPH_INGRESS_INFLIGHT_MAX: "8"
       OMNIGRAPH_INGRESS_BYTES_MAX: "67108864"
       OMNIGRAPH_READ_INGRESS_INFLIGHT_MAX: "8"
-      OMNIGRAPH_READ_INGRESS_BYTES_MAX: "16777216"
+      OMNIGRAPH_READ_INGRESS_BYTES_MAX: "33554432"
     volumes:
       - /home/leon/.local/share/agile-company-knowledge/cluster:/data
       - /home/leon/.local/share/agile-company-knowledge/secrets/tokens.json:/run/secrets/tokens.json:ro

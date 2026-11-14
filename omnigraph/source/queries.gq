@@ -23,7 +23,7 @@ query open_tasks($project: String) {
     $p: Project { slug: $project }
     $t: Task
     $t taskFor $p
-    $t.status != "done" and $t.status != "cancelled"
+    $t.status != "done" and $t.status != "cancelled" and $t.status != "unverified"
   }
   return { $t.slug, $t.title, $t.status }
   order { $t.slug asc }
@@ -36,9 +36,78 @@ query task_blockers($project: String) {
     $b: Task
     $t taskFor $p
     $t dependsOn $b
-    $t.status != "done" and $t.status != "cancelled"
-    $b.status != "done" and $b.status != "cancelled"
+    $t.status != "done" and $t.status != "cancelled" and $t.status != "unverified"
+    $b.status != "done" and $b.status != "cancelled" and $b.status != "unverified"
   }
   return { $t.title as task, $b.title as blocker }
   order { task asc }
+}
+
+query list_projects() {
+  match { $p: Project }
+  return { $p.slug, $p.name }
+  order { $p.name asc }
+}
+
+query project_sources($project: String) {
+  match {
+    $p: Project { slug: $project }
+    $s: Source
+    $s sourceFor $p
+  }
+  return { $s.slug, $s.title, $s.uri, $s.format, $s.extraction }
+  order { $s.title asc }
+}
+
+query source_passages($source: String) {
+  match {
+    $s: Source { slug: $source }
+    $c: Passage
+    $c passageFrom $s
+  }
+  return { $s.title, $s.uri, $c.text, $c.ordinal, $c.page }
+  order { $c.ordinal asc }
+}
+
+query search_knowledge($q: String) {
+  match {
+    $s: Source
+    $c: Passage
+    $c passageFrom $s
+  }
+  return { $s.title, $s.uri, $c.text, $c.page, bm25($c.text, $q) as score }
+  order { bm25($c.text, $q) }
+  limit 15
+}
+
+query search_project($project: String, $q: String) {
+  match {
+    $p: Project { slug: $project }
+    $s: Source
+    $c: Passage
+    $s sourceFor $p
+    $c passageFrom $s
+  }
+  return { $s.title, $s.uri, $c.text, $c.page, bm25($c.text, $q) as score }
+  order { bm25($c.text, $q) }
+  limit 15
+}
+
+query reported_tasks($project: String) {
+  match {
+    $p: Project { slug: $project }
+    $t: Task { status: "unverified" }
+    $s: Source
+    $t taskFor $p
+    $t requestedIn $s
+  }
+  return { $t.slug, $t.title, $t.reportedStatus, $t.reportedOn, $t.details, $s.title as source, $s.uri }
+  order { $t.title asc }
+}
+
+query search_sources($q: String) {
+  match { $s: Source }
+  return { $s.slug, $s.title, $s.uri, $s.format, $s.extraction, bm25($s.title, $q) as score }
+  order { bm25($s.title, $q) }
+  limit 30
 }

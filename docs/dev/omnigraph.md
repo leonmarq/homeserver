@@ -21,7 +21,7 @@ All runtime state is outside the public repo under `/home/leon/.local/share/agil
 - `bootstrap.json`: initial deployment receipt.
 - backup lock and logs.
 
-The container runs as UID/GID 1000 with a read-only root filesystem, temporary `/tmp`, no Linux capabilities, and limits of two CPUs and 4 GiB RAM. These are pilot limits; measure real imports before resizing. Logs rotate at 10 MiB, three files. The storage root inside every server, CLI, and restore container must stay `file:///data`.
+The container runs as UID/GID 1000 with a read-only root filesystem, temporary `/tmp`, no Linux capabilities, and limits of two CPUs and 4 GiB RAM. Measure real workloads before resizing. Read ingress is 32 MiB so the deployment-preview route can reserve its 16 MiB plus 1 KiB envelope. Logs rotate at 10 MiB, three files. The storage root inside every server, CLI, and restore container must stay `file:///data`.
 
 Omnigraph CLI and server are pinned together to 0.15.0. The Dockerfile verifies the release archive SHA-256. Review the matching migration guidance before upgrading both. The public container registry refused anonymous access during setup, so the image is built from release binaries.
 
@@ -77,3 +77,5 @@ For disaster recovery, stop all writers and establish I/O quiescence, preserve t
 - Backup stop/restart succeeded and the service returned healthy.
 - Restored export: 11 records, canonical SHA-256 `ec33d9f35cc061f0e210ef0c506df7e4520728428e363a6ed2773e2c536a08c1`, matching the original export.
 - Idle memory observed around 12 MiB; this is not a workload benchmark.
+
+The subsequent full source import added searchable passages and unverified historical tasks. Its private verification and fresh backup fingerprints are recorded under `~/Dokumente/Agents/agile-company-knowledge/imports/full-2026-11-14/` on the workstation. The backup verifier now splits JSONL only on newline delimiters, preserving Unicode separators embedded inside strings.
