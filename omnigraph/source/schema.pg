@@ -26,7 +26,7 @@ node Task
 }
 
 node Source
-  @instruction("A reference to an existing document, issue, or conversation. Store a precise locator in uri; do not copy whole documents.")
+  @instruction("A reference to an existing document, issue, or conversation. Store a precise locator in uri; do not copy whole documents. goneSince marks a source whose original no longer exists; its passages and links stay as evidence.")
 {
   slug: String @key
   title: String @index
@@ -37,6 +37,7 @@ node Source
   modifiedAt: DateTime?
   capturedAt: DateTime?
   extraction: enum(text, ocr, metadata_only, empty, failed)?
+  goneSince: DateTime?
 }
 
 node Passage
