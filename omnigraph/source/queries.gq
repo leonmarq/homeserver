@@ -14,7 +14,7 @@ query decision_sources($decision: String) {
     $s: Source
     $d documentedIn $s
   }
-  return { $s.title, $s.uri }
+  return { $s.title, $s.uri, $s.goneSince }
   order { $s.uri asc }
 }
 
@@ -55,7 +55,7 @@ query project_sources($project: String) {
     $s: Source
     $s sourceFor $p
   }
-  return { $s.slug, $s.title, $s.uri, $s.format, $s.extraction }
+  return { $s.slug, $s.title, $s.uri, $s.format, $s.extraction, $s.goneSince }
   order { $s.title asc }
 }
 
@@ -65,7 +65,7 @@ query source_passages($source: String) {
     $c: Passage
     $c passageFrom $s
   }
-  return { $s.title, $s.uri, $c.text, $c.ordinal, $c.page }
+  return { $s.title, $s.uri, $s.goneSince, $c.text, $c.ordinal, $c.page }
   order { $c.ordinal asc }
 }
 
@@ -75,7 +75,7 @@ query search_knowledge($q: String) {
     $c: Passage
     $c passageFrom $s
   }
-  return { $s.title, $s.uri, $c.text, $c.page, bm25($c.text, $q) as score }
+  return { $s.title, $s.uri, $s.goneSince, $c.text, $c.page, bm25($c.text, $q) as score }
   order { bm25($c.text, $q) }
   limit 15
 }
@@ -88,7 +88,7 @@ query search_project($project: String, $q: String) {
     $s sourceFor $p
     $c passageFrom $s
   }
-  return { $s.title, $s.uri, $c.text, $c.page, bm25($c.text, $q) as score }
+  return { $s.title, $s.uri, $s.goneSince, $c.text, $c.page, bm25($c.text, $q) as score }
   order { bm25($c.text, $q) }
   limit 15
 }
@@ -101,13 +101,13 @@ query reported_tasks($project: String) {
     $t taskFor $p
     $t requestedIn $s
   }
-  return { $t.slug, $t.title, $t.reportedStatus, $t.reportedOn, $t.details, $s.title as source, $s.uri }
+  return { $t.slug, $t.title, $t.reportedStatus, $t.reportedOn, $t.details, $s.title as source, $s.uri, $s.goneSince }
   order { $t.title asc }
 }
 
 query search_sources($q: String) {
   match { $s: Source }
-  return { $s.slug, $s.title, $s.uri, $s.format, $s.extraction, bm25($s.title, $q) as score }
+  return { $s.slug, $s.title, $s.uri, $s.goneSince, $s.format, $s.extraction, bm25($s.title, $q) as score }
   order { bm25($s.title, $q) }
   limit 30
 }
