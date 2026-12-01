@@ -38,7 +38,7 @@ stage source-linked proposals for confirmed decisions, agreed tasks and reusable
 findings on review/ branches using this restricted credential. Find existing
 records first; report the branch and diff for approval before merging into main.
 Bulk imports and source refreshes need approval before staging. Main writes and
-merges are denied. On the source workstation, run scripts/check_freshness.py
+merges are denied. On the source workstation, run scripts/check_freshness
 --project PROJECT in ~/Code/agile-company-knowledge before relying on imported
 evidence for current state. Otherwise report freshness as unverified.
 Ask before expanding source scope. Never replay an uncertain write without
