@@ -1,0 +1,9 @@
+[Unit]
+Description=Compare workstation source manifest with the knowledge graph
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/agile-company-knowledge/bin/check-source-manifest.sh
+SuccessExitStatus=1
+TimeoutStartSec=10min
+UMask=0077

@@ -1,0 +1,9 @@
+[Unit]
+Description=Check knowledge coverage and workstation reporting daily
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Berlin
+Persistent=true
+
+[Install]
+WantedBy=timers.target
