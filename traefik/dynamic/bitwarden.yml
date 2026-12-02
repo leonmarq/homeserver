@@ -1,0 +1,15 @@
+# Install as traefik/dynamic/bitwarden.yml after DNS and server setup.
+http:
+  routers:
+    bitwarden:
+      rule: Host(`bitwarden.aiomvp.com`) && !PathPrefix(`/admin`)
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+      service: bitwarden
+  services:
+    bitwarden:
+      loadBalancer:
+        servers:
+          - url: http://bitwarden:8080

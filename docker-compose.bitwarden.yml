@@ -1,0 +1,43 @@
+name: bitwarden
+
+services:
+  bitwarden:
+    image: ghcr.io/bitwarden/lite:2026.11.0
+    container_name: bitwarden
+    restart: unless-stopped
+    env_file:
+      - ./secrets/bitwarden.env
+    environment:
+      BW_DOMAIN: bitwarden.aiomvp.com
+      BW_DB_PROVIDER: sqlite
+      BW_DB_FILE: /etc/bitwarden/vault.db
+      BW_ENABLE_SSL: "false"
+      BW_ENABLE_ADMIN: "true"
+      globalSettings__baseServiceUri__vault: https://bitwarden.aiomvp.com
+      globalSettings__disableUserRegistration: "false"
+      BACKUP_DB: "1"
+      BACKUP_TIMEZONE: Europe/Berlin
+      BACKUP_INTERVAL_FORMAT: "%Y-%m-%d 02:00:00"
+      BACKUP_RETENTION_DAYS: "32"
+      BACKUP_LITE_TAG: "2026.11.0"
+    volumes:
+      - bitwarden_data:/etc/bitwarden
+      - bitwarden_logs:/var/log/bitwarden
+      - ./backup/bitwarden:/backups
+    networks:
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  bitwarden_data:
+    name: bitwarden_data
+  bitwarden_logs:
+    name: bitwarden_logs
+
+networks:
+  proxy:
+    external: true

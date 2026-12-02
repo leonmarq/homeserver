@@ -11,4 +11,5 @@ backup/*.env
 backup/*password*
 .backup-staging/
 .local/restic/
+backup/bitwarden/
 ftp-data/.stimmapp-postgres-restic/
