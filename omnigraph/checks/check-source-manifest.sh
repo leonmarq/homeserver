@@ -3,7 +3,7 @@ set -eu
 umask 077
 runtime_root="$HOME/.local/share/agile-company-knowledge"
 checks="$runtime_root/checks"
-checker="$runtime_root/bin/knowledge-check"
+checker="$runtime_root/bin/omnigraph-ingest"
 server_endpoint=https://dyn.aiomvp.com
 max_age_hours=36
 mkdir -p "$checks/reports"
